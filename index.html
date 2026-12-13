@@ -6,7 +6,7 @@
 <title>Kinetic — макросы</title>
 <meta name="description" content="Kinetic — макросы с простой настройкой: One Button Edit и Recoil Helper.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kUNf6/46ySM6ez/YARiYO4oaCjt3AdvawM9t2rirS/c='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kE2Oqu1FEp2xkUhOL55WRP+kUcOv4bm22GMfUcKjbAA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7.5V25H9z' fill='%23e10600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,13 +53,12 @@ h1{font:700 clamp(48px,9vw,96px)/1 var(--head);letter-spacing:-.02em}
 .hero .btn.ghost{margin-left:0}
 .meta{margin-top:22px;font-size:14px;color:var(--muted)}
 .spray{width:100%;height:auto;display:block}
-.hint{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
 .spray .trace{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .3s ease-out forwards}
 .spray .dot{opacity:0;animation:pop .2s forwards}
 #dg{cursor:grab;touch-action:none;outline:none}
 #dg.on{cursor:grabbing}
 .ring{fill:none;stroke:#ff2a1f;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 1.8s 3.2s 3 ease-out}
-#dg.on .ring{animation:none;opacity:.6;transform:scale(1.25)}
+#dg.on .ring{animation:none;opacity:.7;transform:scale(2)}
 #dg:focus-visible .ring{animation:none;opacity:1}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1}}
@@ -158,222 +157,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       </div>
       <p class="meta">Бесплатно · Файл .exe · Не требует установки</p>
     </div>
-    <div>
-      <svg id="sp" class="spray" viewBox="0 0 320 380" role="img" aria-label="Красная линия с точками. Верхнюю точку можно перетаскивать вдоль линии.">
-        <line x1="160" y1="30" x2="160" y2="350" stroke="#262626" stroke-width="1" stroke-dasharray="4 6"/>
-        <path id="tr" class="trace" d="M160 340 C158 290 150 250 172 210 C196 170 140 150 132 112 C126 80 176 66 168 38" fill="none" stroke="#e10600" stroke-width="2"/>
-        <g fill="#ff2a1f">
-          <circle class="dot" style="animation-delay:.4s" cx="160" cy="340" r="5"/>
-          <circle class="dot" style="animation-delay:.7s" cx="159" cy="300" r="5"/>
-          <circle class="dot" style="animation-delay:1s" cx="156" cy="262" r="5"/>
-          <circle class="dot" style="animation-delay:1.3s" cx="170" cy="222" r="5"/>
-          <circle class="dot" style="animation-delay:1.6s" cx="184" cy="186" r="5"/>
-          <circle class="dot" style="animation-delay:1.9s" cx="150" cy="156" r="5"/>
-          <circle class="dot" style="animation-delay:2.2s" cx="134" cy="118" r="5"/>
-          <circle class="dot" style="animation-delay:2.5s" cx="152" cy="76" r="5"/>
-        </g>
-        <g id="dg" transform="translate(168 38)" tabindex="0" aria-label="Перетаскиваемая точка">
-          <circle r="28" fill="transparent"/>
-          <circle class="ring" r="11"/>
-          <circle class="dot" style="animation-delay:2.8s" r="6.5" fill="#ff2a1f"/>
-        </g>
-      </svg>
-      <p class="hint">Потяните верхнюю точку</p>
-    </div>
-  </div>
-</header>
-
-<section id="features">
-  <div class="wrap">
-    <h2>Что умеет Kinetic</h2>
-    <p class="sub">Две функции, которые уже работают. Новые появятся в следующих версиях.</p>
-    <div class="feat">
-      <div class="f main">
-        <h3>One Button Edit</h3>
-        <p>Редактирование одной клавишей. Зажмите кнопку и ведите прицел: нужные клетки выбираются по ходу движения. Отпустите кнопку, и правка применится сама. Никаких лишних нажатий.</p>
-      </div>
-      <div class="f">
-        <h3>Recoil Helper <span class="tag">Бета</span></h3>
-        <p>Плавно компенсирует отдачу во время стрельбы. Функция пока в бета-тесте: мы её настраиваем и дорабатываем, поэтому возможны неточности. Включайте по желанию.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="download">
-  <div class="wrap">
-    <h2>Скачать</h2>
-    <p class="sub">Файл лежит в разделе Releases на GitHub. Скачивайте только отсюда.</p>
-    <div class="dl">
-      <div>
-        <ol class="steps">
-          <li><b>Скачайте программу</b><span>Нажмите кнопку, файл Kinetic.exe загрузится на ваш компьютер.</span></li>
-          <li><b>Настройте под себя</b><span>Откройте программу и задайте бинды и задержки.</span></li>
-          <li><b>Пользуйтесь с удовольствием</b><span>Запустите игру и только потом включайте макрос: так он работает без сбоев.</span></li>
-        </ol>
-        <p style="margin-top:28px"><a class="btn" href="https://github.com/proektopit-lang/Kinetic/releases/latest">Скачать последнюю версию</a></p>
-        <p class="note">Если Windows покажет предупреждение SmartScreen, нажмите «Подробнее», затем «Выполнить в любом случае».</p>
-      </div>
-      <dl>
-        <dt>Система</dt><dd>Windows 10 / 11</dd>
-        <dt>Версия</dt><dd>0.1 (бета)</dd>
-        <dt>Цена</dt><dd>Бесплатно</dd>
-        <dt>Формат</dt><dd>.exe, без установки</dd>
-      </dl>
-    </div>
-    <div class="vt">
-      <p>Хотите убедиться, что файл чистый? Проверьте его сами на VirusTotal: там результаты десятков антивирусов.</p>
-      <!-- ЗАМЕНИТЕ ссылку на страницу отчёта вашего файла с virustotal.com -->
-      <a class="btn ghost" href="https://www.virustotal.com/">Проверить на VirusTotal</a>
-    </div>
-  </div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <h2 class="rv">Частые вопросы</h2>
-    <p class="sub rv" style="--i:1">Коротко о том, что важно знать перед запуском.</p>
-
-    <div class="accs">
-      <div class="acc rv" style="--i:2">
-        <button class="q" aria-expanded="false"><span>Антивирус ругается на файл. Это вирус?</span><i class="i"></i></button>
-        <div class="a"><div><div class="body">
-          <p>Программы, которые работают с клавиатурой и мышью, нередко вызывают ложные срабатывания, особенно новые файлы без цифровой подписи. Скачивайте файл только с этой страницы и при желании проверьте его на VirusTotal по ссылке выше.</p>
-        </div></div></div>
-      </div>
-
-      <div class="acc rv" style="--i:3">
-        <button class="q" aria-expanded="false"><span>Можно ли использовать Kinetic в играх?</span><i class="i"></i></button>
-        <div class="a"><div><div class="body">
-          <p>Kinetic работает отдельно от игры, как обычная программа на вашем компьютере. Как и с любым игровым софтом, ответственность за использование лежит на пользователе. Если сомневаетесь, загляните в правила своей игры.</p>
-        </div></div></div>
-      </div>
-
-      <div class="acc rv" style="--i:4">
-        <button class="q" aria-expanded="false"><span>Почему Recoil Helper в бета-тесте?</span><i class="i"></i></button>
-        <div class="a"><div><div class="body">
-          <p>Функция работает, но мы ещё проверяем её на разных настройках, поэтому возможны неточности. Она не обязательна: One Button Edit работает независимо от неё. Если заметите ошибку, напишите нам в Issues на GitHub.</p>
-        </div></div></div>
-      </div>
-
-      <div class="acc rv" style="--i:5">
-        <button class="q" aria-expanded="false"><span>Как сообщить об ошибке или предложить идею?</span><i class="i"></i></button>
-        <div class="a"><div><div class="body">
-          <p>Откройте обращение в разделе Issues репозитория на GitHub и опишите, что произошло.</p>
-        </div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="legal">
-  <div class="wrap">
-    <h2 class="rv">Правила и документы</h2>
-    <p class="sub rv" style="--i:1">Здесь собраны условия использования, конфиденциальность и отказ от ответственности.</p>
-
-    <div class="accs">
-      <div class="acc rv" style="--i:2">
-        <button class="q" aria-expanded="false"><span>Условия использования</span><i class="i"></i></button>
-        <div class="a"><div><div class="body">
-          <p>Используя Kinetic, вы соглашаетесь с этими условиями. Если не согласны, не скачивайте и не запускайте программу.</p>
-          <ul>
-            <li>Программа предназначена для личного использования.</li>
-            <li>Пользователь сам отвечает за то, как и где он использует программу.</li>
-            <li>Запрещено распространять изменённые копии программы под именем Kinetic, а также выдавать её за свою.</li>
-            <li>Запрещено использовать программу в целях, нарушающих закон.</li>
-            <li>Автор вправе менять программу и эти условия без предварительного уведомления.</li>
-          </ul>
-        </div></div></div>
-      </div>
-
-      <div class="acc rv" style="--i:3">
-        <button class="q" aria-expanded="false"><span>Отказ от ответственности</span><i class="i"></i></button>
-        <div class="a"><div><div class="body">
-          <p>Программа предоставляется «как есть», без каких-либо гарантий. Ответственность за использование программы лежит на пользователе. Автор не отвечает за ограничения аккаунтов в играх, потерю игровых данных, сбои в работе компьютера или другой ущерб, связанный с использованием программы.</p>
-          <p>Kinetic не связана с разработчиками и издателями игр, не одобрена ими и не является их продуктом. Все названия игр и торговые марки принадлежат их владельцам.</p>
-        </div></div></div>
-      </div>
-
-      <div class="acc rv" style="--i:4">
-        <button class="q" aria-expanded="false"><span>Политика конфиденциальности</span><i class="i"></i></button>
-        <div class="a"><div><div class="body">
-          <p>Этот сайт не использует cookie, не ведёт аналитику и не собирает личные данные. Шрифты загружаются с Google Fonts, поэтому Google может получить ваш IP-адрес. Сайт размещён на GitHub Pages, и GitHub может хранить технические логи согласно своей политике.</p>
-          <p>Программа Kinetic работает на вашем компьютере. Она не собирает и не отправляет ваши личные данные.</p>
-        </div></div></div>
-      </div>
-
-      <div class="acc rv" style="--i:5">
-        <button class="q" aria-expanded="false"><span>Контакты и авторские права</span><i class="i"></i></button>
-        <div class="a"><div><div class="body">
-          <p>Связаться с автором можно через Issues в репозитории на GitHub.</p>
-          <p>© 2026 Kinetic. Все права защищены.</p>
-        </div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap rv">
-    <span>© 2026 Kinetic</span>
-    <span>Не связано с разработчиками игр</span>
-  </div>
-</footer>
-
-<script>
-(function(){
-var d=document;
-d.documentElement.classList.add('js');
-var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-d.querySelectorAll('.acc .q').forEach(function(b){
-b.addEventListener('click',function(){
-var a=b.parentNode,o=a.classList.toggle('open');
-b.setAttribute('aria-expanded',o);
-});
-});
-var rv=d.querySelectorAll('.rv');
-if('IntersectionObserver' in window&&!rm){
-var io=new IntersectionObserver(function(es){
-es.forEach(function(e){
-if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
-});
-},{threshold:0.12});
-rv.forEach(function(e){io.observe(e);});
-}else{
-rv.forEach(function(e){e.classList.add('in');});
-}
-var svg=d.getElementById('sp'),tr=d.getElementById('tr'),g=d.getElementById('dg');
-if(svg&&tr&&g&&svg.getScreenCTM){
-var N=240,L=tr.getTotalLength(),P=[],i,k=N,on=false;
-for(i=0;i<=N;i++){var q=tr.getPointAtLength(L*i/N);P.push([q.x,q.y]);}
-var put=function(n){
-k=Math.max(0,Math.min(N,n));
-g.setAttribute('transform','translate('+P[k][0]+' '+P[k][1]+')');
-};
-var near=function(e){
-var m=svg.getScreenCTM().inverse(),t=svg.createSVGPoint();
-t.x=e.clientX;t.y=e.clientY;t=t.matrixTransform(m);
-var best=k,bd=1e9,j,dx,dy,dd;
-for(j=Math.max(0,k-50);j<=Math.min(N,k+50);j++){
-dx=P[j][0]-t.x;dy=P[j][1]-t.y;dd=dx*dx+dy*dy;
-if(dd<bd){bd=dd;best=j;}
-}
-return best;
-};
-put(N);
-g.addEventListener('pointerdown',function(e){on=true;g.setPointerCapture(e.pointerId);g.classList.add('on');e.preventDefault();});
-g.addEventListener('pointermove',function(e){if(on){put(near(e));}});
-var up=function(){on=false;g.classList.remove('on');};
-g.addEventListener('pointerup',up);
-g.addEventListener('pointercancel',up);
-g.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
-g.addEventListener('keydown',function(e){
-if(e.key==='ArrowUp'||e.key==='ArrowRight'){put(k+8);e.preventDefault();}
-if(e.key==='ArrowDown'||e.key==='ArrowLeft'){put(k-8);e.preventDefault();}
-});
-}
-})();
-</script>
-
-</body>
-</html>
+    <svg id="sp" class="spray" viewBox="0 0 320 380" role="img" aria-label="Красная линия с точками. Верхнюю точку можно перетаскивать вдоль линии.">
+      <line x1="160" y1="30" x2="160" y2="350" stroke="#262626" stroke-width="1" stroke-dasharray="4 6"/>
+      <path id="tr" class="trace" d="M160 340 C158 290 150 250 172 210 C196 170 140 150 132 112 C126 80 176 66 168 38" fill="none" stroke="#e10600" stroke-width="2"/>
+      <g fill="#ff2a1f">
+        <circle class="dot" style="animation-delay:.4s" cx="160" cy="340" r="5"/>
+        <circle class="dot" style="animation-delay:.7s" cx="159" cy="300" r="5"/>
+        <circle class="dot" style="animation-delay:1s" cx="156" cy="262" r="5"/>
+        <circle class="dot" style="animation-delay:1.3s" cx="170" cy="222" r="5"/>
+        <circle class="dot" style="animation-delay:1.6s" cx="184" cy="186" r="5"/>
+        <circle class="dot" style="animation-delay:1.9s" cx="150" cy="156" r="5"/>
+        <circle class="dot" style="animation-delay:2.2s" cx="134" cy="118" r="5"/>
+        <circle class="dot" style="animation-delay:2.5s" cx="152" cy="76" r="5"/>
+      </g>
+      <g id="dg" transform="translate(168 38)" tabindex="0" aria-label="Перетаскиваемая точка">
+        <circle r="28" fill="transpar
