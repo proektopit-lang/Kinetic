@@ -84,6 +84,23 @@ ol.steps span{display:block;color:var(--muted);font-size:15px;line-height:1.5;ma
 .dl{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
 .dl dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15px}
 .dl dt{color:var(--muted)}
+
+.changelog{margin-top:24px;background:rgba(16,16,16,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:4px;padding:28px 32px}
+.changelog h3{font:700 18px var(--head);margin-bottom:22px}
+.ver+.ver{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.ver header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ver header b{font:600 17px var(--body)}
+.ver header time{color:var(--muted);font-size:14px}
+.ver header .now{font-size:12px;color:var(--red-hi);border:1px solid var(--red);border-radius:20px;padding:1px 9px}
+.ver ul{list-style:none;display:grid;gap:8px}
+.ver li{color:var(--muted);font-size:15px;line-height:1.55;padding-left:16px;position:relative}
+.ver li::before{content:"";position:absolute;left:0;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--red)}
+.ver li em{font-style:normal;font-weight:600;color:var(--text);margin-right:6px}
+
+.sha{margin-top:24px;border:1px solid var(--line);border-radius:4px;padding:20px 24px}
+.sha b{display:block;font:600 15px var(--body);margin-bottom:8px}
+.sha code{display:block;font:14px/1.5 ui-monospace,Consolas,monospace;color:var(--text);word-break:break-all;user-select:all}
+.sha p{color:var(--muted);font-size:14px;margin-top:10px}
 .vt{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:4px;padding:20px 24px}
 .vt p{color:var(--muted);max-width:32em}
 .vt .btn{margin:0;padding:12px 22px;font-size:15px}
@@ -121,6 +138,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   nav ul li:nth-child(n+3){display:none}
   section{padding:60px 0}
   .btn.ghost{margin-left:0}
+  .changelog{padding:22px 20px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -200,6 +218,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <h2>Скачать</h2>
     <p class="sub">Файл лежит в разделе Releases на GitHub. Скачивайте только отсюда.</p>
+
     <div class="dl">
       <div>
         <ol class="steps">
@@ -213,10 +232,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <dl>
         <dt>Система</dt><dd>Windows 10 / 11</dd>
         <dt>Версия</dt><dd>0.1 (бета)</dd>
+        <dt>Обновлено</dt><dd>13.12.2026</dd>
         <dt>Цена</dt><dd>Бесплатно</dd>
         <dt>Формат</dt><dd>.exe, без установки</dd>
       </dl>
     </div>
+
+    <div class="changelog rv">
+      <h3>Журнал изменений</h3>
+
+      <!-- Новые версии добавляйте СВЕРХУ: копируйте целый блок <div class="ver"> -->
+      <div class="ver">
+        <header><b>v0.1</b><time>13.12.2026</time><span class="now">Актуальная</span></header>
+        <ul>
+          <li><em>Добавлено</em>One Button Edit: редактирование одной клавишей.</li>
+          <li><em>Добавлено</em>Recoil Helper (бета): компенсация отдачи.</li>
+          <li><em>Добавлено</em>Настройка биндов и задержек в окне программы.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sha">
+      <b>SHA-256 файла Kinetic.exe (v0.1)</b>
+      <code>ВСТАВЬТЕ_СЮДА_ХЕШ</code>
+      <p>Нажмите на строку, чтобы выделить хеш целиком. Если хеш вашего файла совпадает, файл не изменён.</p>
+    </div>
+
     <div class="vt">
       <p>Хотите убедиться, что файл чистый? Проверьте его сами на VirusTotal: там результаты десятков антивирусов.</p>
       <!-- ЗАМЕНИТЕ ссылку на страницу отчёта вашего файла с virustotal.com -->
@@ -336,46 +377,4 @@ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
 },{threshold:0.12});
 rv.forEach(function(e){io.observe(e);});
 }else{
-rv.forEach(function(e){e.classList.add('in');});
-}
-var svg=d.getElementById('sp'),tr=d.getElementById('tr'),g=d.getElementById('dg');
-if(svg&&tr&&g&&svg.getScreenCTM){
-var N=480,W=24,L=tr.getTotalLength(),P=[],i,k=N,on=false;
-for(i=0;i<=N;i++){var q=tr.getPointAtLength(L*i/N);P.push([q.x,q.y]);}
-var put=function(n){
-k=Math.max(0,Math.min(N,n));
-g.setAttribute('transform','translate('+P[k][0]+' '+P[k][1]+')');
-};
-var near=function(e){
-var m=svg.getScreenCTM().inverse(),t=svg.createSVGPoint();
-t.x=e.clientX;t.y=e.clientY;t=t.matrixTransform(m);
-var best=k,bd=1e9,j,dx,dy,dd;
-for(j=Math.max(0,k-W);j<=Math.min(N,k+W);j++){
-dx=P[j][0]-t.x;dy=P[j][1]-t.y;dd=dx*dx+dy*dy;
-if(dd<bd){bd=dd;best=j;}
-}
-return best;
-};
-put(N);
-g.addEventListener('pointerdown',function(e){on=true;g.setPointerCapture(e.pointerId);g.classList.add('on');e.preventDefault();});
-g.addEventListener('pointermove',function(e){
-if(!on){return;}
-var ev=e.getCoalescedEvents?e.getCoalescedEvents():[];
-if(!ev.length){ev=[e];}
-ev.forEach(function(c){put(near(c));});
-});
-var up=function(){on=false;g.classList.remove('on');};
-g.addEventListener('pointerup',up);
-g.addEventListener('pointercancel',up);
-g.addEventListener('lostpointercapture',up);
-g.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
-g.addEventListener('keydown',function(e){
-if(e.key==='ArrowUp'||e.key==='ArrowRight'){put(k+16);e.preventDefault();}
-if(e.key==='ArrowDown'||e.key==='ArrowLeft'){put(k-16);e.preventDefault();}
-});
-}
-})();
-</script>
-
-</body>
-                                                                                                    </html>
+rv.forEach(function(e){e.classList
