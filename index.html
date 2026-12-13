@@ -6,7 +6,7 @@
 <title>Kinetic — макросы</title>
 <meta name="description" content="Kinetic — макросы с простой настройкой: One Button Edit и Recoil Helper.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JLJZaJ+6K2KX1Wkx87vS0lvFlucanO99Mqygg025KB4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8bkZZFAVaQlWduc9cklNyvmOogvWJsADWQZyEo91SB4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7.5V25H9z' fill='%23e10600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@ h1{font:700 clamp(48px,9vw,96px)/1 var(--head);letter-spacing:-.02em}
 .meta{margin-top:22px;font-size:14px;color:var(--muted)}
 .spray{width:100%;height:auto;display:block;overflow:visible}
 .spray .trace{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .3s ease-out forwards}
-.spray .dot{opacity:0;animation:pop .2s forwards}
+.spray .dot{opacity:1;animation:none}
 #dg{cursor:grab;touch-action:none;outline:none}
 #dg.on{cursor:grabbing}
 .ring{fill:none;stroke:#ff2a1f;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
@@ -163,7 +163,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div>
       <h1>Kinetic</h1>
-      <p class="lead">Лучшие макросы для игры. Настройка занимает минуту.</p>
+      <p class="lead">Макросы, которые просто работают. Настройка занимает минуту.</p>
       <div class="btns">
         <a class="btn" href="https://github.com/proektopit-lang/Kinetic/releases/latest">Скачать Kinetic</a>
         <a class="btn ghost" href="#features">Что умеет</a>
@@ -186,7 +186,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <g id="dg" transform="translate(168 38)" tabindex="0" role="slider" aria-label="Положение точки на линии" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
         <circle r="28" fill="transparent"/>
         <circle class="ring" r="11"/>
-        <circle class="dot" style="animation-delay:2.8s" r="6.5" fill="#ff2a1f"/>
+        <circle r="6.5" fill="#ff2a1f"/>
       </g>
     </svg>
   </div>
@@ -338,4 +338,207 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <span>© 2026 Kinetic</span>
     <span>Не связано с разработчиками игр</span>
   </div>
-</f
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var doc = document;
+  var root = doc.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Плавное раскрытие FAQ и документов. Каждый пункт работает независимо. */
+  root.classList.add('js');
+  doc.querySelectorAll('.acc').forEach(function(item){
+    var button = item.querySelector('.q');
+    var panel = item.querySelector('.a');
+    if (!button || !panel) return;
+
+    panel.style.height = '0px';
+    panel.setAttribute('aria-hidden', 'true');
+
+    button.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+
+      if (isOpen) {
+        panel.style.height = panel.scrollHeight + 'px';
+        panel.offsetHeight;
+        item.classList.remove('open');
+        button.setAttribute('aria-expanded', 'false');
+        panel.setAttribute('aria-hidden', 'true');
+        panel.style.height = '0px';
+      } else {
+        item.classList.add('open');
+        button.setAttribute('aria-expanded', 'true');
+        panel.setAttribute('aria-hidden', 'false');
+        panel.style.height = panel.scrollHeight + 'px';
+      }
+    });
+
+    panel.addEventListener('transitionend', function(event){
+      if (event.propertyName !== 'height') return;
+      if (item.classList.contains('open')) {
+        panel.style.height = 'auto';
+      }
+    });
+  });
+
+  /* Появление блоков при прокрутке. */
+  var revealItems = doc.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    revealItems.forEach(function(element){ observer.observe(element); });
+  } else {
+    revealItems.forEach(function(element){ element.classList.add('in'); });
+  }
+
+  /* Перетаскивание точки строго по кривой, а не свободно по SVG. */
+  var svg = doc.getElementById('sp');
+  var path = doc.getElementById('tr');
+  var knob = doc.getElementById('dg');
+
+  if (svg && path && knob) {
+    var total = path.getTotalLength();
+    var samples = [];
+    var step = 1.25;
+
+    for (var length = 0; length <= total; length += step) {
+      var point = path.getPointAtLength(Math.min(length, total));
+      samples.push({x:point.x, y:point.y, length:Math.min(length,total)});
+    }
+    if (samples[samples.length - 1].length !== total) {
+      var last = path.getPointAtLength(total);
+      samples.push({x:last.x,y:last.y,length:total});
+    }
+
+    var currentLength = total;
+    var targetLength = total;
+    var frame = 0;
+    var lastTime = 0;
+    var dragging = false;
+
+    function clamp(value,min,max){ return Math.max(min,Math.min(max,value)); }
+
+    function setKnob(lengthValue){
+      var p = path.getPointAtLength(clamp(lengthValue,0,total));
+      knob.setAttribute('transform','translate('+p.x.toFixed(3)+' '+p.y.toFixed(3)+')');
+      var percent = Math.round((lengthValue / total) * 100);
+      knob.setAttribute('aria-valuenow', String(percent));
+      knob.setAttribute('aria-valuetext', percent + '% по линии');
+    }
+
+    function localPoint(event){
+      var matrix = svg.getScreenCTM();
+      if (!matrix) return null;
+      var p = svg.createSVGPoint();
+      p.x = event.clientX;
+      p.y = event.clientY;
+      return p.matrixTransform(matrix.inverse());
+    }
+
+    /* Находим ближайшую точку на каждом коротком отрезке аппроксимации кривой. */
+    function nearestLength(point){
+      var bestDistance = Infinity;
+      var bestLength = currentLength;
+
+      for (var i = 0; i < samples.length - 1; i++) {
+        var a = samples[i], b = samples[i + 1];
+        var dx = b.x - a.x, dy = b.y - a.y;
+        var denominator = dx*dx + dy*dy;
+        var t = denominator ? ((point.x-a.x)*dx + (point.y-a.y)*dy) / denominator : 0;
+        t = clamp(t,0,1);
+        var px = a.x + dx*t, py = a.y + dy*t;
+        var ex = point.x-px, ey = point.y-py;
+        var distance = ex*ex + ey*ey;
+
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestLength = a.length + (b.length-a.length)*t;
+        }
+      }
+      return bestLength;
+    }
+
+    function animate(time){
+      if (!dragging) { frame = 0; return; }
+      if (!lastTime) lastTime = time;
+      var delta = Math.min(40,time-lastTime);
+      lastTime = time;
+      var blend = 1 - Math.exp(-delta/34);
+      currentLength += (targetLength-currentLength)*blend;
+
+      if (Math.abs(targetLength-currentLength) < 0.08) currentLength = targetLength;
+      setKnob(currentLength);
+      frame = window.requestAnimationFrame(animate);
+    }
+
+    function moveToEvent(event){
+      var p = localPoint(event);
+      if (!p) return;
+      targetLength = nearestLength(p);
+      if (!frame) {
+        lastTime = 0;
+        frame = window.requestAnimationFrame(animate);
+      }
+    }
+
+    knob.addEventListener('pointerdown',function(event){
+      if (event.button !== undefined && event.button !== 0) return;
+      dragging = true;
+      knob.classList.add('on');
+      knob.setPointerCapture(event.pointerId);
+      moveToEvent(event);
+      event.preventDefault();
+    });
+
+    knob.addEventListener('pointermove',function(event){
+      if (!dragging) return;
+      moveToEvent(event);
+      event.preventDefault();
+    });
+
+    function finishDrag(){
+      if (!dragging) return;
+      dragging = false;
+      knob.classList.remove('on');
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      currentLength = targetLength;
+      setKnob(currentLength);
+      lastTime = 0;
+    }
+    knob.addEventListener('pointerup',finishDrag);
+    knob.addEventListener('pointercancel',finishDrag);
+    knob.addEventListener('lostpointercapture',finishDrag);
+
+    knob.addEventListener('keydown',function(event){
+      var amount = event.shiftKey ? 24 : 8;
+      if (event.key === 'ArrowUp' || event.key === 'ArrowRight') {
+        targetLength = clamp(targetLength + amount,0,total);
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') {
+        targetLength = clamp(targetLength - amount,0,total);
+      } else if (event.key === 'Home') {
+        targetLength = 0;
+      } else if (event.key === 'End') {
+        targetLength = total;
+      } else {
+        return;
+      }
+      event.preventDefault();
+      currentLength = targetLength;
+      setKnob(currentLength);
+    });
+
+    setKnob(total);
+  }
+})();
+</script>
+</body>
+</html>
