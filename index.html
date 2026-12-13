@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7.5V25H9z' fill='%23e10600'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -46,16 +46,17 @@ h1{font:700 clamp(48px,9vw,96px)/1 var(--head);letter-spacing:-.02em}
 .hero .btn.ghost{margin-left:0}
 .meta{margin-top:22px;font-size:14px;color:var(--muted)}
 
-.spray-box{position:relative;background:radial-gradient(circle at 50% 45%, rgba(225,6,0,.09), transparent 70%);border:1px solid var(--line);border-radius:6px;padding:16px}
-.spray{width:100%;height:auto;display:block;overflow:visible;user-select:none;-webkit-user-select:none}
-.spray .trace-bg{fill:none;stroke:#2b1110;stroke-width:2.5;stroke-linecap:round}
-.spray .trace-active{fill:none;stroke:url(#redGrad);stroke-width:3;stroke-linecap:round}
-.spray .dot{fill:#3a1413;transition:fill .25s ease, r .25s ease}
+.spray-box{position:relative;background:radial-gradient(circle at 50% 50%, rgba(225,6,0,.1), transparent 70%);border:1px solid var(--line);border-radius:6px;padding:16px;touch-action:none}
+.spray{width:100%;height:auto;display:block;overflow:visible;user-select:none;-webkit-user-select:none;touch-action:none}
+.spray .k-ghost{fill:none;stroke:#1f1f1f;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.spray .trace-bg{fill:none;stroke:#331312;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.spray .trace-active{fill:none;stroke:url(#redGrad);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.spray .dot{fill:#3a1413;transition:fill .2s ease}
 .spray .dot.passed{fill:#ff2a1f}
 #dg{cursor:grab;touch-action:none;outline:none}
 #dg.on{cursor:grabbing}
-.ring{fill:rgba(255,42,31,.12);stroke:#ff2a1f;stroke-width:1.5;opacity:.45;transform-box:fill-box;transform-origin:center;transition:transform .25s var(--ease),opacity .25s ease;pointer-events:none}
-#dg:hover .ring{opacity:.85;transform:scale(1.25)}
+.ring{fill:rgba(255,42,31,.14);stroke:#ff2a1f;stroke-width:1.5;opacity:.5;transform-box:fill-box;transform-origin:center;transition:transform .25s var(--ease),opacity .25s ease;pointer-events:none}
+#dg:hover .ring{opacity:.9;transform:scale(1.25)}
 #dg.on .ring{opacity:1;transform:scale(1.55)}
 #dg:focus-visible .ring{opacity:1;transform:scale(1.45)}
 .spray-hint{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 6px;font-size:12px;color:var(--muted)}
@@ -179,34 +180,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
 
     <div class="spray-box">
-      <svg id="sp" class="spray" viewBox="0 0 320 360" role="img" aria-label="Интерактивная траектория компенсации. Перетаскивайте точку вдоль кривой.">
+      <svg id="sp" class="spray" viewBox="0 0 320 340" role="img" aria-label="Интерактивный контур буквы K. Перетаскивайте точку по траектории.">
         <defs>
-          <linearGradient id="redGrad" x1="0" y1="1" x2="0" y2="0">
+          <linearGradient id="redGrad" x1="0" y1="1" x2="1" y2="0">
             <stop offset="0%" stop-color="#8a0400"/>
+            <stop offset="50%" stop-color="#e10600"/>
             <stop offset="100%" stop-color="#ff2a1f"/>
           </linearGradient>
           <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#181818" stroke-width="1"/>
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#161616" stroke-width="1"/>
           </pattern>
         </defs>
 
-        <rect x="16" y="16" width="288" height="328" fill="url(#grid)" rx="4"/>
-        <line x1="160" y1="24" x2="160" y2="336" stroke="#262626" stroke-width="1" stroke-dasharray="3 5"/>
-        <line x1="36" y1="322" x2="284" y2="322" stroke="#262626" stroke-width="1"/>
+        <rect x="16" y="16" width="288" height="308" fill="url(#grid)" rx="4"/>
 
-        <path id="tr-bg" class="trace-bg" d="M 160 322 C 160 278, 146 250, 146 218 C 146 184, 182 168, 182 134 C 182 102, 134 86, 138 56 C 140 42, 152 34, 162 28"/>
-        <path id="tr" class="trace-active" d="M 160 322 C 160 278, 146 250, 146 218 C 146 184, 182 168, 182 134 C 182 102, 134 86, 138 56 C 140 42, 152 34, 162 28"/>
+        <!-- Фоновый контур буквы K -->
+        <path class="k-ghost" d="M 96 52 L 96 288 M 228 52 L 116 170 L 232 288"/>
+
+        <!-- Неактивный и активный путь по букве K -->
+        <path id="tr-bg" class="trace-bg" d="M 96 52 L 96 288 L 116 170 L 228 52 M 116 170 L 232 288"/>
+        <path id="tr" class="trace-active" d="M 96 52 L 96 288 L 116 170 L 228 52"/>
 
         <g id="dots-layer"></g>
 
-        <g id="dg" transform="translate(162 28)" tabindex="0" role="slider" aria-label="Положение точки на кривой" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-          <circle r="30" fill="transparent"/>
-          <circle class="ring" r="13"/>
-          <circle r="6.5" fill="#ff2a1f" stroke="#000" stroke-width="1.5"/>
+        <g id="dg" transform="translate(228 52)" tabindex="0" role="slider" aria-label="Положение точки на контуре K" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <circle r="32" fill="transparent"/>
+          <circle class="ring" r="14"/>
+          <circle r="7" fill="#ff2a1f" stroke="#000" stroke-width="1.5"/>
         </g>
       </svg>
       <div class="spray-hint">
-        <span>Потяните точку вдоль линии</span>
+        <span>Потяните точку по контуру K</span>
         <span class="spray-val" id="spray-pct">100%</span>
       </div>
     </div>
@@ -458,7 +462,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       samples.push({x: lastPt.x, y: lastPt.y, length: total});
     }
 
-    var dotRatios = [0, 0.14, 0.28, 0.42, 0.56, 0.70, 0.84, 0.94];
+    var dotRatios = [0, 0.25, 0.5, 0.75, 1];
     var dotEls = [];
     if (dotsLayer) {
       dotRatios.forEach(function(r){
@@ -482,6 +486,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     var rafId = 0;
     var lastTime = 0;
     var dragging = false;
+    var activePointerId = null;
 
     function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
 
@@ -504,26 +509,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       if (pctLabel) pctLabel.textContent = percent + '%';
     }
 
-    function localPoint(event){
+    function localPoint(clientX, clientY){
       var matrix = svg.getScreenCTM();
       if (!matrix) return null;
       var p = svg.createSVGPoint();
-      p.x = event.clientX;
-      p.y = event.clientY;
+      p.x = clientX;
+      p.y = clientY;
       return p.matrixTransform(matrix.inverse());
     }
 
-    function nearestLength(point){
-      var searchWindow = 75;
-      var minL = clamp(currentLength - searchWindow, 0, total);
-      var maxL = clamp(currentLength + searchWindow, 0, total);
-
+    function closestLength(point){
       var bestDist = Infinity;
       var bestLen = currentLength;
 
       for (var i = 0; i < samples.length - 1; i++) {
         var a = samples[i];
-        if (a.length < minL || a.length > maxL) continue;
         var b = samples[i + 1];
         var dx = b.x - a.x;
         var dy = b.y - a.y;
@@ -541,10 +541,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           bestLen = a.length + (b.length - a.length) * t;
         }
       }
-      return bestLen;
+      return {length: bestLen, dist: bestDist};
     }
 
-    function startLoop(){
+    function stopLoop(){
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTime = 0;
+    }
+
+    function startSmoothLoop(){
       if (!rafId) {
         lastTime = 0;
         rafId = window.requestAnimationFrame(tick);
@@ -552,6 +560,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     }
 
     function tick(time){
+      if (dragging) {
+        rafId = 0;
+        return;
+      }
       if (!lastTime) lastTime = time;
       var dt = Math.min(32, time - lastTime);
       lastTime = time;
@@ -571,56 +583,51 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       rafId = window.requestAnimationFrame(tick);
     }
 
-    function onMove(event){
-      var p = localPoint(event);
+    function dragTo(clientX, clientY){
+      var p = localPoint(clientX, clientY);
       if (!p) return;
-      targetLength = nearestLength(p);
-      startLoop();
+      var res = closestLength(p);
+      currentLength = res.length;
+      targetLength = res.length;
+      render(currentLength);
     }
 
     knob.addEventListener('pointerdown', function(event){
       if (event.button !== undefined && event.button !== 0) return;
+      stopLoop();
       dragging = true;
+      activePointerId = event.pointerId;
       knob.classList.add('on');
-      knob.setPointerCapture(event.pointerId);
-      onMove(event);
+      dragTo(event.clientX, event.clientY);
       event.preventDefault();
-    });
+    }, {passive: false});
 
-    knob.addEventListener('pointermove', function(event){
+    window.addEventListener('pointermove', function(event){
       if (!dragging) return;
-      onMove(event);
+      if (activePointerId !== null && event.pointerId !== activePointerId) return;
       event.preventDefault();
-    });
+      dragTo(event.clientX, event.clientY);
+    }, {passive: false});
 
-    function stopDrag(){
+    function endDrag(event){
       if (!dragging) return;
+      if (event && activePointerId !== null && event.pointerId !== undefined && event.pointerId !== activePointerId) return;
       dragging = false;
+      activePointerId = null;
       knob.classList.remove('on');
     }
 
-    knob.addEventListener('pointerup', stopDrag);
-    knob.addEventListener('pointercancel', stopDrag);
-    knob.addEventListener('lostpointercapture', stopDrag);
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
 
     svg.addEventListener('pointerdown', function(event){
       if (event.target === knob || knob.contains(event.target)) return;
-      var p = localPoint(event);
+      var p = localPoint(event.clientX, event.clientY);
       if (!p) return;
-      var bestDist = Infinity;
-      var bestLen = targetLength;
-      for (var i = 0; i < samples.length; i++) {
-        var dx = p.x - samples[i].x;
-        var dy = p.y - samples[i].y;
-        var d = dx * dx + dy * dy;
-        if (d < bestDist) {
-          bestDist = d;
-          bestLen = samples[i].length;
-        }
-      }
-      if (bestDist <= 28 * 28) {
-        targetLength = bestLen;
-        startLoop();
+      var res = closestLength(p);
+      if (res.dist <= 32 * 32) {
+        targetLength = res.length;
+        startSmoothLoop();
       }
     });
 
@@ -638,7 +645,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         return;
       }
       event.preventDefault();
-      startLoop();
+      startSmoothLoop();
     });
 
     render(total);
