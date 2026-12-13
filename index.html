@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kinetic — макросы для игр</title>
-<meta name="description" content="Kinetic — программа для Windows с игровыми макросами: One Button Edit и Recoil Helper.">
+<title>Kinetic — макросы</title>
+<meta name="description" content="Kinetic — макросы с простой настройкой: One Button Edit и Recoil Helper.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7.5V25H9z' fill='%23e10600'/%3E%3C/svg%3E">
@@ -47,7 +47,7 @@ nav ul a:hover{color:var(--text)}
 .hero{padding:96px 0 88px;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 h1{font:700 clamp(48px,9vw,96px)/1 var(--head);letter-spacing:-.02em}
-.hero p.lead{font-size:20px;color:var(--muted);margin:24px 0 36px;max-width:30em}
+.hero p.lead{font-size:20px;color:var(--muted);margin:24px 0 36px;max-width:26em}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn.ghost{margin-left:0}
 .meta{margin-top:22px;font-size:14px;color:var(--muted)}
@@ -66,8 +66,6 @@ h2{font:700 clamp(26px,4vw,38px)/1.15 var(--head);margin-bottom:16px;letter-spac
 .f.main{border-color:var(--red)}
 .f h3{font:700 20px var(--head);margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .f p{color:var(--muted)}
-.f ul{margin:18px 0 0 18px;color:var(--muted)}
-.f li{margin-bottom:6px}
 .tag{font:600 12px var(--body);color:var(--red-hi);border:1px solid var(--red);border-radius:20px;padding:2px 10px}
 
 ol.steps{list-style:none;counter-reset:s;display:grid;gap:18px;max-width:640px}
@@ -76,6 +74,9 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px
 .dl{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:36px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
 .dl dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;font-size:15px}
 .dl dt{color:var(--muted)}
+.vt{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:1px solid var(--line);border-radius:4px;padding:20px 24px}
+.vt p{color:var(--muted);max-width:32em}
+.vt .btn{margin:0;padding:12px 22px;font-size:15px}
 
 details{border-top:1px solid var(--line);padding:20px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
@@ -123,15 +124,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div>
       <h1>Kinetic</h1>
-      <p class="lead">Макросы для игр на Windows. Настраиваются за минуту и работают по одной кнопке.</p>
+      <p class="lead">Макросы, которые просто работают. Настройка занимает минуту.</p>
       <div class="btns">
-        <!-- ЗАМЕНИТЕ YOUR_NAME и YOUR_REPO на свои -->
-        <a class="btn" href="https://github.com/YOUR_NAME/YOUR_REPO/releases/latest">Скачать Kinetic для Windows</a>
+        <a class="btn" href="https://github.com/proektopit-lang/Kinetic/releases/latest">Скачать Kinetic</a>
         <a class="btn ghost" href="#features">Что умеет</a>
       </div>
       <p class="meta">Бесплатно · Файл .exe · Не требует установки</p>
     </div>
-    <svg class="spray" viewBox="0 0 320 380" role="img" aria-label="Схема отдачи оружия: красная линия показывает путь попаданий">
+    <svg class="spray" viewBox="0 0 320 380" role="img" aria-label="Схема: красная линия показывает путь движения">
       <line x1="160" y1="30" x2="160" y2="350" stroke="#262626" stroke-width="1" stroke-dasharray="4 6"/>
       <path class="trace" d="M160 340 C158 290 150 250 172 210 C196 170 140 150 132 112 C126 80 176 66 168 38" fill="none" stroke="#e10600" stroke-width="2"/>
       <g fill="#ff2a1f">
@@ -156,19 +156,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="feat">
       <div class="f main">
         <h3>One Button Edit</h3>
-        <p>Назначьте на одну кнопку цепочку действий и запускайте её нажатием. Подходит для быстрых построек и повторяющихся команд.</p>
-        <ul>
-          <li>Одно нажатие — вся последовательность</li>
-          <li>Простая настройка в окне программы</li>
-        </ul>
+        <p>Редактирование одной клавишей. Зажмите кнопку и ведите прицел: нужные клетки выбираются по ходу движения. Отпустите кнопку, и правка применится сама. Никаких лишних нажатий.</p>
       </div>
       <div class="f">
         <h3>Recoil Helper <span class="tag">Бета</span></h3>
-        <p>Помогает компенсировать отдачу при стрельбе. Функция в бета-тесте: возможны неточности, мы её дорабатываем.</p>
-        <ul>
-          <li>Работает в фоне, пока вы играете</li>
-          <li>Можно включить и выключить в любой момент</li>
-        </ul>
+        <p>Плавно компенсирует отдачу во время стрельбы. Функция пока в бета-тесте: мы её настраиваем и дорабатываем, поэтому возможны неточности. Включайте по желанию.</p>
       </div>
     </div>
   </div>
@@ -183,16 +175,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <ol class="steps">
           <li>Нажмите кнопку и скачайте файл Kinetic.exe.</li>
           <li>Запустите его двойным щелчком. Если Windows покажет предупреждение SmartScreen, нажмите «Подробнее», затем «Выполнить в любом случае».</li>
-          <li>Настройте кнопки и запускайте игру.</li>
+          <li>Настройте кнопки и пользуйтесь.</li>
         </ol>
-        <p style="margin-top:28px"><a class="btn" href="https://github.com/YOUR_NAME/YOUR_REPO/releases/latest">Скачать последнюю версию</a></p>
+        <p style="margin-top:28px"><a class="btn" href="https://github.com/proektopit-lang/Kinetic/releases/latest">Скачать последнюю версию</a></p>
       </div>
       <dl>
         <dt>Система</dt><dd>Windows 10 / 11</dd>
         <dt>Версия</dt><dd>0.1 (бета)</dd>
         <dt>Цена</dt><dd>Бесплатно</dd>
-        <dt>Формат</dt><dd>.exe</dd>
+        <dt>Формат</dt><dd>.exe, без установки</dd>
       </dl>
+    </div>
+    <div class="vt">
+      <p>Хотите убедиться, что файл чистый? Проверьте его сами на VirusTotal: там результаты десятков антивирусов.</p>
+      <!-- ЗАМЕНИТЕ ссылку на страницу отчёта вашего файла с virustotal.com -->
+      <a class="btn ghost" href="https://www.virustotal.com/">Проверить на VirusTotal</a>
     </div>
   </div>
 </section>
@@ -205,21 +202,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <details>
       <summary>Антивирус ругается на файл. Это вирус?</summary>
       <div class="body">
-        <p>Макро-программы работают с клавиатурой и мышью, поэтому антивирусы нередко реагируют на них ложно, особенно на новые файлы без цифровой подписи. Скачивайте файл только с этой страницы и проверяйте его на virustotal.com.</p>
+        <p>Программы, которые работают с клавиатурой и мышью, нередко вызывают ложные срабатывания, особенно новые файлы без цифровой подписи. Скачивайте файл только с этой страницы и при желании проверьте его на VirusTotal по ссылке выше.</p>
       </div>
     </details>
 
     <details>
-      <summary>Могут ли меня забанить в игре?</summary>
+      <summary>Можно ли использовать Kinetic в играх?</summary>
       <div class="body">
-        <p>Да, но риск малейший, старайтесь поменьше использовать Recoil Helper так как он в бета тесте. Покупая наш продукт вы берете на себя ответственность быть заблокированным.</p>
+        <p>Kinetic работает отдельно от игры, как обычная программа на вашем компьютере. Как и с любым игровым софтом, ответственность за использование лежит на пользователе. Если сомневаетесь, загляните в правила своей игры.</p>
       </div>
     </details>
 
     <details>
-      <summary>Почему Recoil Helper в бете?</summary>
+      <summary>Почему Recoil Helper в бета-тесте?</summary>
       <div class="body">
-        <p>Функция работает, но мы ещё проверяем её на разных играх и настройках. Если заметите ошибку, напишите нам в Issues на GitHub.</p>
+        <p>Функция работает, но мы ещё проверяем её на разных настройках, поэтому возможны неточности. Она не обязательна: One Button Edit работает независимо от неё. Если заметите ошибку, напишите нам в Issues на GitHub.</p>
       </div>
     </details>
 
@@ -243,6 +240,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <p>Используя Kinetic, вы соглашаетесь с этими условиями. Если не согласны, не скачивайте и не запускайте программу.</p>
         <ul>
           <li>Программа предназначена для личного использования.</li>
+          <li>Пользователь сам отвечает за то, как и где он использует программу.</li>
           <li>Запрещено распространять изменённые копии программы под именем Kinetic, а также выдавать её за свою.</li>
           <li>Запрещено использовать программу в целях, нарушающих закон.</li>
           <li>Автор вправе менять программу и эти условия без предварительного уведомления.</li>
@@ -253,8 +251,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <details>
       <summary>Отказ от ответственности</summary>
       <div class="body">
-        <p>Программа предоставляется «как есть», без каких-либо гарантий. Автор не отвечает за блокировку аккаунтов, потерю игровых данных, сбои в работе компьютера или любой другой ущерб, возникший при использовании программы.</p>
-        <p>Kinetic не связана с разработчиками и издателями игр, не одобрена ими и не является их продуктом. Все названия игр и торговые марки принадлежат их владельцам. Вы сами отвечаете за соблюдение правил игр, в которых используете программу.</p>
+        <p>Программа предоставляется «как есть», без каких-либо гарантий. Ответственность за использование программы лежит на пользователе. Автор не отвечает за ограничения аккаунтов в играх, потерю игровых данных, сбои в работе компьютера или другой ущерб, связанный с использованием программы.</p>
+        <p>Kinetic не связана с разработчиками и издателями игр, не одобрена ими и не является их продуктом. Все названия игр и торговые марки принадлежат их владельцам.</p>
       </div>
     </details>
 
