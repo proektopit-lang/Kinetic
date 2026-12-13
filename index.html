@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kinetic — макросы</title>
-<meta name="description" content="Kinetic — макросы с простой настройкой: One Button Edit и Recoil Helper.">
+<title>Kinetic — макросы для точного контроля</title>
+<meta name="description" content="Kinetic — лёгкие макросы для Windows с настройкой за минуту: One Button Edit и Recoil Helper.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8bkZZFAVaQlWduc9cklNyvmOogvWJsADWQZyEo91SB4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7.5V25H9z' fill='%23e10600'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -45,25 +45,33 @@ h1{font:700 clamp(48px,9vw,96px)/1 var(--head);letter-spacing:-.02em}
 .hero .btns{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn.ghost{margin-left:0}
 .meta{margin-top:22px;font-size:14px;color:var(--muted)}
-.spray{width:100%;height:auto;display:block;overflow:visible}
-.spray .trace{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .3s ease-out forwards}
-.spray .dot{opacity:1;animation:none}
+
+.spray-box{position:relative;background:radial-gradient(circle at 50% 45%, rgba(225,6,0,.09), transparent 70%);border:1px solid var(--line);border-radius:6px;padding:16px}
+.spray{width:100%;height:auto;display:block;overflow:visible;user-select:none;-webkit-user-select:none}
+.spray .trace-bg{fill:none;stroke:#2b1110;stroke-width:2.5;stroke-linecap:round}
+.spray .trace-active{fill:none;stroke:url(#redGrad);stroke-width:3;stroke-linecap:round}
+.spray .dot{fill:#3a1413;transition:fill .25s ease, r .25s ease}
+.spray .dot.passed{fill:#ff2a1f}
 #dg{cursor:grab;touch-action:none;outline:none}
 #dg.on{cursor:grabbing}
-.ring{fill:none;stroke:#ff2a1f;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
-#dg.on .ring{opacity:.7;transform:scale(1.65)}
-#dg:focus-visible .ring{opacity:1;transform:scale(1.5)}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes pop{to{opacity:1}}
+.ring{fill:rgba(255,42,31,.12);stroke:#ff2a1f;stroke-width:1.5;opacity:.45;transform-box:fill-box;transform-origin:center;transition:transform .25s var(--ease),opacity .25s ease;pointer-events:none}
+#dg:hover .ring{opacity:.85;transform:scale(1.25)}
+#dg.on .ring{opacity:1;transform:scale(1.55)}
+#dg:focus-visible .ring{opacity:1;transform:scale(1.45)}
+.spray-hint{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:0 6px;font-size:12px;color:var(--muted)}
+.spray-val{font-family:ui-monospace,Consolas,monospace;color:var(--text)}
 
 section{padding:88px 0;border-bottom:1px solid var(--line)}
 h2{font:700 clamp(26px,4vw,38px)/1.15 var(--head);margin-bottom:16px;letter-spacing:-.01em}
-.sub{color:var(--muted);max-width:36em;margin-bottom:48px}
+.sub{color:var(--muted);max-width:38em;margin-bottom:48px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.f{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:32px}
+.f{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:32px;display:flex;flex-direction:column;justify-content:space-between}
 .f.main{border-color:var(--red)}
-.f h3{font:700 20px var(--head);margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.f p{color:var(--muted)}
+.f h3{font:700 20px var(--head);margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.f p{color:var(--muted);font-size:16px;line-height:1.6}
+.f-list{list-style:none;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px;color:var(--text)}
+.f-list li{padding-left:16px;position:relative}
+.f-list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--red)}
 .tag{font:600 12px var(--body);color:var(--red-hi);border:1px solid var(--red);border-radius:20px;padding:2px 10px}
 
 ol.steps{list-style:none;counter-reset:s;display:grid;gap:22px;max-width:560px}
@@ -107,7 +115,6 @@ ol.steps span{display:block;color:var(--muted);font-size:15px;line-height:1.5;ma
 .i::after{transform:rotate(90deg)}
 .acc.open .i::before{transform:rotate(45deg)}
 .acc.open .i::after{transform:rotate(-45deg)}
-/* Контент управляется высотой из JS: можно плавно открыть и закрыть любой пункт. */
 .a{height:0;overflow:hidden;opacity:0;transition:height .42s var(--ease),opacity .28s ease}
 .acc.open .a{opacity:1}
 .a-inner{padding-bottom:26px}
@@ -123,7 +130,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .hero{padding:56px 0}
   .hero .wrap,.feat,.dl{grid-template-columns:1fr}
   .hero .wrap{gap:28px}
-  .spray{max-width:360px;margin:0 auto}
+  .spray-box{max-width:380px;margin:0 auto;width:100%}
   nav ul{gap:16px;font-size:14px}
   nav ul li:nth-child(n+3){display:none}
   section{padding:60px 0}
@@ -163,47 +170,74 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <div>
       <h1>Kinetic</h1>
-      <p class="lead">Макросы, которые просто работают. Настройка занимает минуту.</p>
+      <p class="lead">Макросы, которые просто работают. Без сложной настройки и лишней нагрузки на ПК.</p>
       <div class="btns">
         <a class="btn" href="https://github.com/proektopit-lang/Kinetic/releases/latest">Скачать Kinetic</a>
         <a class="btn ghost" href="#features">Что умеет</a>
       </div>
-      <p class="meta">Бесплатно · Файл .exe · Не требует установки</p>
+      <p class="meta">Бесплатно · Один файл .exe · Без установки</p>
     </div>
-    <svg id="sp" class="spray" viewBox="0 0 320 380" role="img" aria-label="Красная линия с точками. Перетаскивайте верхнюю точку вдоль линии.">
-      <line x1="160" y1="30" x2="160" y2="350" stroke="#262626" stroke-width="1" stroke-dasharray="4 6"/>
-      <path id="tr" class="trace" d="M160 340 C158 290 150 250 172 210 C196 170 140 150 132 112 C126 80 176 66 168 38" fill="none" stroke="#e10600" stroke-width="2"/>
-      <g fill="#ff2a1f">
-        <circle class="dot" style="animation-delay:.4s" cx="160" cy="340" r="5"/>
-        <circle class="dot" style="animation-delay:.7s" cx="159" cy="300" r="5"/>
-        <circle class="dot" style="animation-delay:1s" cx="156" cy="262" r="5"/>
-        <circle class="dot" style="animation-delay:1.3s" cx="170" cy="222" r="5"/>
-        <circle class="dot" style="animation-delay:1.6s" cx="184" cy="186" r="5"/>
-        <circle class="dot" style="animation-delay:1.9s" cx="150" cy="156" r="5"/>
-        <circle class="dot" style="animation-delay:2.2s" cx="134" cy="118" r="5"/>
-        <circle class="dot" style="animation-delay:2.5s" cx="152" cy="76" r="5"/>
-      </g>
-      <g id="dg" transform="translate(168 38)" tabindex="0" role="slider" aria-label="Положение точки на линии" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-        <circle r="28" fill="transparent"/>
-        <circle class="ring" r="11"/>
-        <circle r="6.5" fill="#ff2a1f"/>
-      </g>
-    </svg>
+
+    <div class="spray-box">
+      <svg id="sp" class="spray" viewBox="0 0 320 360" role="img" aria-label="Интерактивная траектория компенсации. Перетаскивайте точку вдоль кривой.">
+        <defs>
+          <linearGradient id="redGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#8a0400"/>
+            <stop offset="100%" stop-color="#ff2a1f"/>
+          </linearGradient>
+          <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#181818" stroke-width="1"/>
+          </pattern>
+        </defs>
+
+        <rect x="16" y="16" width="288" height="328" fill="url(#grid)" rx="4"/>
+        <line x1="160" y1="24" x2="160" y2="336" stroke="#262626" stroke-width="1" stroke-dasharray="3 5"/>
+        <line x1="36" y1="322" x2="284" y2="322" stroke="#262626" stroke-width="1"/>
+
+        <path id="tr-bg" class="trace-bg" d="M 160 322 C 160 278, 146 250, 146 218 C 146 184, 182 168, 182 134 C 182 102, 134 86, 138 56 C 140 42, 152 34, 162 28"/>
+        <path id="tr" class="trace-active" d="M 160 322 C 160 278, 146 250, 146 218 C 146 184, 182 168, 182 134 C 182 102, 134 86, 138 56 C 140 42, 152 34, 162 28"/>
+
+        <g id="dots-layer"></g>
+
+        <g id="dg" transform="translate(162 28)" tabindex="0" role="slider" aria-label="Положение точки на кривой" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <circle r="30" fill="transparent"/>
+          <circle class="ring" r="13"/>
+          <circle r="6.5" fill="#ff2a1f" stroke="#000" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <div class="spray-hint">
+        <span>Потяните точку вдоль линии</span>
+        <span class="spray-val" id="spray-pct">100%</span>
+      </div>
+    </div>
   </div>
 </header>
-
 <section id="features">
   <div class="wrap">
     <h2>Что умеет Kinetic</h2>
-    <p class="sub">Две функции, которые уже работают. Новые появятся в следующих версиях.</p>
+    <p class="sub">Инструменты, которые экономят лишние клики и стабилизируют контроль в динамичных моментах.</p>
     <div class="feat">
       <div class="f main">
-        <h3>One Button Edit</h3>
-        <p>Редактирование одной клавишей. Зажмите кнопку и ведите прицел: нужные клетки выбираются по ходу движения. Отпустите кнопку, и правка применится сама. Никаких лишних нажатий.</p>
+        <div>
+          <h3>One Button Edit</h3>
+          <p>Мгновенное редактирование одной кнопкой вместо трёх. Зажмите назначенную клавишу, проведите прицелом по нужным плиткам и отпустите — программа сама подтвердит действие без задержек.</p>
+        </div>
+        <ul class="f-list">
+          <li>Убирает лишние нажатия при быстром строительстве и правках</li>
+          <li>Гибкая настройка задержки подтверждения под ваш пинг и FPS</li>
+          <li>Работает на любую удобную клавишу клавиатуры или кнопку мыши</li>
+        </ul>
       </div>
       <div class="f">
-        <h3>Recoil Helper <span class="tag">Бета</span></h3>
-        <p>Плавно компенсирует отдачу во время стрельбы. Функция пока в бета-тесте: мы её настраиваем и дорабатываем, поэтому возможны неточности. Включайте по желанию.</p>
+        <div>
+          <h3>Recoil Helper <span class="tag">Бета</span></h3>
+          <p>Мягкая компенсация вертикального увода прицела при зажиме. Помогает удерживать точку прицеливания без резких рывков и перетягивания мыши.</p>
+        </div>
+        <ul class="f-list">
+          <li>Плавное смещение без «дёрганой» лесенки</li>
+          <li>Настройка силы компенсации и задержки старта под вашу сенсу</li>
+          <li>Полностью независимый модуль — включается только по желанию</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -212,16 +246,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="download">
   <div class="wrap">
     <h2>Скачать</h2>
-    <p class="sub">Файл лежит в разделе Releases на GitHub. Скачивайте только отсюда.</p>
+    <p class="sub">Актуальная сборка публикуется только в разделе Releases на GitHub.</p>
     <div class="dl">
       <div>
         <ol class="steps">
-          <li><b>Скачайте программу</b><span>Нажмите кнопку, файл Kinetic.exe загрузится на ваш компьютер.</span></li>
-          <li><b>Настройте под себя</b><span>Откройте программу и задайте бинды и задержки.</span></li>
-          <li><b>Пользуйтесь с удовольствием</b><span>Запустите игру и только потом включайте макрос: так он работает без сбоев.</span></li>
+          <li><b>Скачайте файл</b><span>Нажмите кнопку ниже, чтобы загрузить актуальный Kinetic.exe с GitHub.</span></li>
+          <li><b>Задайте бинды</b><span>Откройте окно программы, выберите клавиши активации и комфортные задержки.</span></li>
+          <li><b>Запускайте в игре</b><span>Сначала откройте игру, затем активируйте нужный модуль в Kinetic.</span></li>
         </ol>
         <p style="margin-top:28px"><a class="btn" href="https://github.com/proektopit-lang/Kinetic/releases/latest">Скачать последнюю версию</a></p>
-        <p class="note">Если Windows покажет предупреждение SmartScreen, сначала проверьте файл по опубликованному SHA-256 и VirusTotal. Не запускайте файл, если проверка вызывает сомнения.</p>
+        <p class="note">Если Windows покажет предупреждение SmartScreen, сверьте SHA-256 файла и отчёт VirusTotal перед запуском.</p>
       </div>
       <dl>
         <dt>Система</dt><dd>Windows 10 / 11</dd>
@@ -237,9 +271,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="ver">
         <header><b>v0.1</b><time>13.12.2026</time><span class="now">Актуальная</span></header>
         <ul>
-          <li><em>Добавлено</em>One Button Edit: редактирование одной клавишей.</li>
-          <li><em>Добавлено</em>Recoil Helper (бета): компенсация отдачи.</li>
-          <li><em>Добавлено</em>Настройка биндов и задержек в окне программы.</li>
+          <li><em>Добавлено</em>One Button Edit: редактирование одной клавишей по зажатию.</li>
+          <li><em>Добавлено</em>Recoil Helper (бета): настраиваемая компенсация отдачи.</li>
+          <li><em>Добавлено</em>Удобное окно настройки биндов и таймингов.</li>
         </ul>
       </div>
     </div>
@@ -247,11 +281,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="sha">
       <b>SHA-256 файла Kinetic.exe (v0.1)</b>
       <code>Хеш будет опубликован после сборки релиза.</code>
-      <p>После публикации сравните эту строку с SHA-256 скачанного файла. Совпадение подтверждает целостность файла, но само по себе не доказывает отсутствие вредоносного кода.</p>
+      <p>Сравните эту строку с SHA-256 скачанного файла, чтобы убедиться, что файл не был изменён при загрузке.</p>
     </div>
 
     <div class="vt">
-      <p>После загрузки релиза здесь появится прямая ссылка на отчёт VirusTotal именно для этого файла.</p>
+      <p>После загрузки релиза здесь появится прямая ссылка на отчёт VirusTotal для этой сборки.</p>
       <a class="btn ghost" href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">Открыть VirusTotal</a>
     </div>
   </div>
@@ -260,30 +294,38 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="faq">
   <div class="wrap">
     <h2 class="rv">Частые вопросы</h2>
-    <p class="sub rv" style="--i:1">Коротко о том, что важно знать перед запуском.</p>
+    <p class="sub rv" style="--i:1">Честные ответы о работе программы, безопасности и настройке.</p>
     <div class="accs">
       <div class="acc rv" style="--i:2">
-        <button class="q" type="button" aria-expanded="false"><span>Антивирус ругается на файл. Это вирус?</span><i class="i" aria-hidden="true"></i></button>
+        <button class="q" type="button" aria-expanded="false"><span>Kinetic лезет в файлы или память игры?</span><i class="i" aria-hidden="true"></i></button>
         <div class="a"><div class="a-inner"><div class="body">
-          <p>Программы, которые работают с клавиатурой и мышью, иногда вызывают ложные срабатывания, особенно новые файлы без цифровой подписи. Скачивайте файл только из официального GitHub Releases и сверяйте опубликованный SHA-256. При желании изучите отчёт VirusTotal.</p>
+          <p>Нет. Kinetic работает как внешняя утилита на уровне стандартных событий ввода Windows и не модифицирует файлы игры или её оперативную память.</p>
+          <p>Тем не менее правила онлайн-проектов различаются: в одних играх макросы разрешены, в других — запрещены пользовательским соглашением. Перед запуском проверьте правила конкретной игры.</p>
         </div></div></div>
       </div>
       <div class="acc rv" style="--i:3">
-        <button class="q" type="button" aria-expanded="false"><span>Можно ли использовать Kinetic в играх?</span><i class="i" aria-hidden="true"></i></button>
+        <button class="q" type="button" aria-expanded="false"><span>Почему Windows SmartScreen или антивирус могут предупреждать о файле?</span><i class="i" aria-hidden="true"></i></button>
         <div class="a"><div class="a-inner"><div class="body">
-          <p>Kinetic работает отдельно от игры, как обычная программа на вашем компьютере. Правила разных игр отличаются, поэтому перед использованием проверьте правила конкретной игры. Ответственность за использование лежит на пользователе.</p>
+          <p>Любая новая программа без платной цифровой подписи издателя (EV-сертификата), которая отслеживает нажатия клавиш или движение мыши, автоматически попадает под эвристическую проверку защитников.</p>
+          <p>Скачивайте Kinetic исключительно с официального GitHub Releases, проверяйте контрольную сумму SHA-256 и отчёт VirusTotal перед первым запуском.</p>
         </div></div></div>
       </div>
       <div class="acc rv" style="--i:4">
-        <button class="q" type="button" aria-expanded="false"><span>Почему Recoil Helper в бета-тесте?</span><i class="i" aria-hidden="true"></i></button>
+        <button class="q" type="button" aria-expanded="false"><span>Какие задержки лучше выставить в One Button Edit?</span><i class="i" aria-hidden="true"></i></button>
         <div class="a"><div class="a-inner"><div class="body">
-          <p>Функция работает, но мы ещё проверяем её на разных настройках, поэтому возможны неточности. Она не обязательна: One Button Edit работает независимо от неё. Если заметите ошибку, напишите в Issues на GitHub.</p>
+          <p>Оптимальное значение зависит от вашего FPS и стабильности соединения. Начните со средних значений в окне программы и уменьшайте задержку шагами по 2–5 мс, пока подтверждение не станет максимально быстрым без пропусков нажатий.</p>
         </div></div></div>
       </div>
       <div class="acc rv" style="--i:5">
-        <button class="q" type="button" aria-expanded="false"><span>Как сообщить об ошибке или предложить идею?</span><i class="i" aria-hidden="true"></i></button>
+        <button class="q" type="button" aria-expanded="false"><span>Почему Recoil Helper отмечен как «Бета»?</span><i class="i" aria-hidden="true"></i></button>
         <div class="a"><div class="a-inner"><div class="body">
-          <p>Откройте обращение в разделе Issues репозитория на GitHub и опишите, что произошло.</p>
+          <p>Мы продолжаем калибровать кривую сглаживания под разную чувствительность мыши и DPI. Функция полностью рабочая, но может требовать тонкой подстройки под себя. При желании её можно отключить и пользоваться только One Button Edit.</p>
+        </div></div></div>
+      </div>
+      <div class="acc rv" style="--i:6">
+        <button class="q" type="button" aria-expanded="false"><span>Куда написать, если нашёл баг или есть идея?</span><i class="i" aria-hidden="true"></i></button>
+        <div class="a"><div class="a-inner"><div class="body">
+          <p>Создайте новое обращение во вкладке Issues нашего репозитория на GitHub — опишите вашу систему, настройки и суть проблемы или предложения.</p>
         </div></div></div>
       </div>
     </div>
@@ -293,7 +335,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="legal">
   <div class="wrap">
     <h2 class="rv">Правила и документы</h2>
-    <p class="sub rv" style="--i:1">Здесь собраны условия использования, конфиденциальность и отказ от ответственности.</p>
+    <p class="sub rv" style="--i:1">Условия использования, конфиденциальность и отказ от ответственности.</p>
     <div class="accs">
       <div class="acc rv" style="--i:2">
         <button class="q" type="button" aria-expanded="false"><span>Условия использования</span><i class="i" aria-hidden="true"></i></button>
@@ -319,7 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <button class="q" type="button" aria-expanded="false"><span>Политика конфиденциальности</span><i class="i" aria-hidden="true"></i></button>
         <div class="a"><div class="a-inner"><div class="body">
           <p>Этот сайт не использует cookie и не подключает собственную аналитику. Шрифты загружаются с Google Fonts, поэтому Google может получить технические данные, включая IP-адрес. Сайт размещён на GitHub Pages, и GitHub может обрабатывать технические журналы согласно своей политике.</p>
-          <p>Программа Kinetic работает на вашем компьютере. Заявление об отсутствии сбора данных относится к поведению самой программы в соответствии с её текущей реализацией.</p>
+          <p>Программа Kinetic работает локально на вашем компьютере и не отправляет пользовательские данные на внешние серверы.</p>
         </div></div></div>
       </div>
       <div class="acc rv" style="--i:5">
@@ -332,7 +374,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </div>
 </section>
-
 <footer>
   <div class="wrap rv">
     <span>© 2026 Kinetic</span>
@@ -347,7 +388,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   var root = doc.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Плавное раскрытие FAQ и документов. Каждый пункт работает независимо. */
   root.classList.add('js');
   doc.querySelectorAll('.acc').forEach(function(item){
     var button = item.querySelector('.q');
@@ -383,7 +423,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     });
   });
 
-  /* Появление блоков при прокрутке. */
   var revealItems = doc.querySelectorAll('.rv');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var observer = new IntersectionObserver(function(entries){
@@ -399,39 +438,70 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     revealItems.forEach(function(element){ element.classList.add('in'); });
   }
 
-  /* Перетаскивание точки строго по кривой, а не свободно по SVG. */
   var svg = doc.getElementById('sp');
   var path = doc.getElementById('tr');
   var knob = doc.getElementById('dg');
+  var dotsLayer = doc.getElementById('dots-layer');
+  var pctLabel = doc.getElementById('spray-pct');
 
   if (svg && path && knob) {
     var total = path.getTotalLength();
     var samples = [];
-    var step = 1.25;
+    var step = 0.75;
 
-    for (var length = 0; length <= total; length += step) {
-      var point = path.getPointAtLength(Math.min(length, total));
-      samples.push({x:point.x, y:point.y, length:Math.min(length,total)});
+    for (var len = 0; len <= total; len += step) {
+      var pt = path.getPointAtLength(Math.min(len, total));
+      samples.push({x: pt.x, y: pt.y, length: Math.min(len, total)});
     }
     if (samples[samples.length - 1].length !== total) {
-      var last = path.getPointAtLength(total);
-      samples.push({x:last.x,y:last.y,length:total});
+      var lastPt = path.getPointAtLength(total);
+      samples.push({x: lastPt.x, y: lastPt.y, length: total});
     }
+
+    var dotRatios = [0, 0.14, 0.28, 0.42, 0.56, 0.70, 0.84, 0.94];
+    var dotEls = [];
+    if (dotsLayer) {
+      dotRatios.forEach(function(r){
+        var l = total * r;
+        var p = path.getPointAtLength(l);
+        var c = doc.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', p.x.toFixed(2));
+        c.setAttribute('cy', p.y.toFixed(2));
+        c.setAttribute('r', '4');
+        c.setAttribute('class', 'dot passed');
+        dotsLayer.appendChild(c);
+        dotEls.push({el: c, length: l});
+      });
+    }
+
+    path.style.strokeDasharray = total.toFixed(2);
+    path.style.strokeDashoffset = '0';
 
     var currentLength = total;
     var targetLength = total;
-    var frame = 0;
+    var rafId = 0;
     var lastTime = 0;
     var dragging = false;
 
-    function clamp(value,min,max){ return Math.max(min,Math.min(max,value)); }
+    function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
 
-    function setKnob(lengthValue){
-      var p = path.getPointAtLength(clamp(lengthValue,0,total));
-      knob.setAttribute('transform','translate('+p.x.toFixed(3)+' '+p.y.toFixed(3)+')');
-      var percent = Math.round((lengthValue / total) * 100);
+    function render(lengthValue){
+      var clamped = clamp(lengthValue, 0, total);
+      var p = path.getPointAtLength(clamped);
+      knob.setAttribute('transform', 'translate(' + p.x.toFixed(2) + ' ' + p.y.toFixed(2) + ')');
+
+      path.style.strokeDashoffset = (total - clamped).toFixed(2);
+      for (var i = 0; i < dotEls.length; i++) {
+        if (dotEls[i].length <= clamped + 1) {
+          dotEls[i].el.classList.add('passed');
+        } else {
+          dotEls[i].el.classList.remove('passed');
+        }
+      }
+
+      var percent = Math.round((clamped / total) * 100);
       knob.setAttribute('aria-valuenow', String(percent));
-      knob.setAttribute('aria-valuetext', percent + '% по линии');
+      if (pctLabel) pctLabel.textContent = percent + '%';
     }
 
     function localPoint(event){
@@ -443,87 +513,123 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       return p.matrixTransform(matrix.inverse());
     }
 
-    /* Находим ближайшую точку на каждом коротком отрезке аппроксимации кривой. */
     function nearestLength(point){
-      var bestDistance = Infinity;
-      var bestLength = currentLength;
+      var searchWindow = 75;
+      var minL = clamp(currentLength - searchWindow, 0, total);
+      var maxL = clamp(currentLength + searchWindow, 0, total);
+
+      var bestDist = Infinity;
+      var bestLen = currentLength;
 
       for (var i = 0; i < samples.length - 1; i++) {
-        var a = samples[i], b = samples[i + 1];
-        var dx = b.x - a.x, dy = b.y - a.y;
-        var denominator = dx*dx + dy*dy;
-        var t = denominator ? ((point.x-a.x)*dx + (point.y-a.y)*dy) / denominator : 0;
-        t = clamp(t,0,1);
-        var px = a.x + dx*t, py = a.y + dy*t;
-        var ex = point.x-px, ey = point.y-py;
-        var distance = ex*ex + ey*ey;
+        var a = samples[i];
+        if (a.length < minL || a.length > maxL) continue;
+        var b = samples[i + 1];
+        var dx = b.x - a.x;
+        var dy = b.y - a.y;
+        var denom = dx * dx + dy * dy;
+        var t = denom ? ((point.x - a.x) * dx + (point.y - a.y) * dy) / denom : 0;
+        t = clamp(t, 0, 1);
+        var px = a.x + dx * t;
+        var py = a.y + dy * t;
+        var ex = point.x - px;
+        var ey = point.y - py;
+        var dist = ex * ex + ey * ey;
 
-        if (distance < bestDistance) {
-          bestDistance = distance;
-          bestLength = a.length + (b.length-a.length)*t;
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestLen = a.length + (b.length - a.length) * t;
         }
       }
-      return bestLength;
+      return bestLen;
     }
 
-    function animate(time){
-      if (!dragging) { frame = 0; return; }
+    function startLoop(){
+      if (!rafId) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }
+
+    function tick(time){
       if (!lastTime) lastTime = time;
-      var delta = Math.min(40,time-lastTime);
+      var dt = Math.min(32, time - lastTime);
       lastTime = time;
-      var blend = 1 - Math.exp(-delta/34);
-      currentLength += (targetLength-currentLength)*blend;
 
-      if (Math.abs(targetLength-currentLength) < 0.08) currentLength = targetLength;
-      setKnob(currentLength);
-      frame = window.requestAnimationFrame(animate);
+      var smooth = 1 - Math.exp(-dt / 45);
+      var diff = targetLength - currentLength;
+      currentLength += diff * smooth;
+
+      if (Math.abs(diff) < 0.05) {
+        currentLength = targetLength;
+        render(currentLength);
+        rafId = 0;
+        return;
+      }
+
+      render(currentLength);
+      rafId = window.requestAnimationFrame(tick);
     }
 
-    function moveToEvent(event){
+    function onMove(event){
       var p = localPoint(event);
       if (!p) return;
       targetLength = nearestLength(p);
-      if (!frame) {
-        lastTime = 0;
-        frame = window.requestAnimationFrame(animate);
-      }
+      startLoop();
     }
 
-    knob.addEventListener('pointerdown',function(event){
+    knob.addEventListener('pointerdown', function(event){
       if (event.button !== undefined && event.button !== 0) return;
       dragging = true;
       knob.classList.add('on');
       knob.setPointerCapture(event.pointerId);
-      moveToEvent(event);
+      onMove(event);
       event.preventDefault();
     });
 
-    knob.addEventListener('pointermove',function(event){
+    knob.addEventListener('pointermove', function(event){
       if (!dragging) return;
-      moveToEvent(event);
+      onMove(event);
       event.preventDefault();
     });
 
-    function finishDrag(){
+    function stopDrag(){
       if (!dragging) return;
       dragging = false;
       knob.classList.remove('on');
-      if (frame) window.cancelAnimationFrame(frame);
-      frame = 0;
-      currentLength = targetLength;
-      setKnob(currentLength);
-      lastTime = 0;
     }
-    knob.addEventListener('pointerup',finishDrag);
-    knob.addEventListener('pointercancel',finishDrag);
-    knob.addEventListener('lostpointercapture',finishDrag);
 
-    knob.addEventListener('keydown',function(event){
-      var amount = event.shiftKey ? 24 : 8;
+    knob.addEventListener('pointerup', stopDrag);
+    knob.addEventListener('pointercancel', stopDrag);
+    knob.addEventListener('lostpointercapture', stopDrag);
+
+    svg.addEventListener('pointerdown', function(event){
+      if (event.target === knob || knob.contains(event.target)) return;
+      var p = localPoint(event);
+      if (!p) return;
+      var bestDist = Infinity;
+      var bestLen = targetLength;
+      for (var i = 0; i < samples.length; i++) {
+        var dx = p.x - samples[i].x;
+        var dy = p.y - samples[i].y;
+        var d = dx * dx + dy * dy;
+        if (d < bestDist) {
+          bestDist = d;
+          bestLen = samples[i].length;
+        }
+      }
+      if (bestDist <= 28 * 28) {
+        targetLength = bestLen;
+        startLoop();
+      }
+    });
+
+    knob.addEventListener('keydown', function(event){
+      var stepKey = event.shiftKey ? 28 : 10;
       if (event.key === 'ArrowUp' || event.key === 'ArrowRight') {
-        targetLength = clamp(targetLength + amount,0,total);
+        targetLength = clamp(targetLength + stepKey, 0, total);
       } else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') {
-        targetLength = clamp(targetLength - amount,0,total);
+        targetLength = clamp(targetLength - stepKey, 0, total);
       } else if (event.key === 'Home') {
         targetLength = 0;
       } else if (event.key === 'End') {
@@ -532,11 +638,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         return;
       }
       event.preventDefault();
-      currentLength = targetLength;
-      setKnob(currentLength);
+      startLoop();
     });
 
-    setKnob(total);
+    render(total);
   }
 })();
 </script>
