@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kinetic — макросы для точного контроля</title>
-<meta name="description" content="Kinetic — лёгкие макросы для Windows с настройкой за минуту: One Button Edit и Recoil Helper.">
+<meta name="description" content="Kinetic — лёгкие макросы для Windows с настройкой за минуту: One-button edit, Recoil control и низкая задержка ввода.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://nznqncrovemiyknfxitb.supabase.co https://github.com https://objects.githubusercontent.com; media-src 'self' data:; connect-src 'self' https://github.com https://objects.githubusercontent.com; base-uri 'none'; form-action 'self'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7.5V25H9z' fill='%23e10600'/%3E%3C/svg%3E">
@@ -62,6 +62,7 @@ h2{font:700 clamp(26px,4vw,38px)/1.15 var(--head);margin-bottom:16px;letter-spac
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .f{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:32px;display:flex;flex-direction:column;justify-content:space-between}
 .f.main{border-color:var(--red)}
+.f.span2{grid-column:1 / -1}
 .f h3{font:700 20px var(--head);margin-bottom:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .f p{color:var(--muted);font-size:16px;line-height:1.6}
 .f-list{list-style:none;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px;font-size:14px;color:var(--text)}
@@ -124,6 +125,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:800px){
   .hero{padding:56px 0}
   .hero .wrap,.feat,.dl{grid-template-columns:1fr}
+  .f.span2{grid-column:auto}
   .hero .wrap{gap:32px}
   nav ul{gap:16px;font-size:14px}
   nav ul li:nth-child(n+3){display:none}
@@ -187,28 +189,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="features">
   <div class="wrap">
     <h2>Что умеет Kinetic</h2>
-    <p class="sub">Инструменты, которые экономят лишние клики и стабилизируют контроль в динамичных моментах.</p>
+    <p class="sub">Инструменты, которые экономят лишние клики, стабилизируют контроль и снижают задержки отклика.</p>
     <div class="feat">
       <div class="f main">
         <div>
-          <h3>One Button Edit</h3>
-          <p>Мгновенное редактирование одной кнопкой вместо трёх. Зажмите назначенную клавишу, проведите прицелом по нужным плиткам и отпустите — программа сама подтвердит действие без задержек.</p>
+          <h3>One-button edit <span class="tag">Бета</span></h3>
+          <p>Редактирование одной клавишей с исправленными пропусками срабатываний. Зажмите Edit key, проведите прицелом по нужным клеткам и отпустите — подтверждение сработает чётко и без лишних нажатий.</p>
         </div>
         <ul class="f-list">
-          <li>Убирает лишние нажатия при быстром строительстве и правках</li>
-          <li>Гибкая настройка задержки подтверждения под ваш пинг и FPS</li>
-          <li>Работает на любую удобную клавишу клавиатуры или кнопку мыши</li>
+          <li>Настройка Selection delay (от 0 мс) и Drag edit</li>
+          <li>Режим «Only while Fortnite is focused» и быстрый Kill switch</li>
+          <li>Работает на любую выбранную клавишу или кнопку мыши</li>
         </ul>
       </div>
       <div class="f">
         <div>
-          <h3>Recoil Helper <span class="tag">Бета</span></h3>
-          <p>Мягкая компенсация вертикального увода прицела при зажиме. Помогает удерживать точку прицеливания без резких рывков и перетягивания мыши.</p>
+          <h3>Recoil control <span class="tag">Бета</span></h3>
+          <p>Мягкая компенсация увода прицела при удержании Fire key. Помогает плавно удерживать точку прицеливания без резких рывков.</p>
         </div>
         <ul class="f-list">
-          <li>Плавное смещение без «дёрганой» лесенки</li>
-          <li>Настройка силы компенсации и задержки старта под вашу сенсу</li>
-          <li>Полностью независимый модуль — включается только по желанию</li>
+          <li>Регулировка Pull (px/s), Sideways (%) и Start delay (мс)</li>
+          <li>Плавное поведение без «дёрганой» лесенки</li>
+          <li>Включается и отключается независимо от остальных модулей</li>
+        </ul>
+      </div>
+      <div class="f span2">
+        <div>
+          <h3>Низкий пинг и отклик устройств <span class="tag">Бета</span></h3>
+          <p>Экспериментальный модуль оптимизации задержек ввода и сетевого отклика с быстрым откатом настроек и проверкой пинга прямо в окне программы.</p>
+        </div>
+        <ul class="f-list">
+          <li>Режим 0.5 ms timer и высокий приоритет ввода</li>
+          <li>Твики MMCSS / сетевого отклика с кнопками Apply tweaks, Restore и Test ping</li>
+          <li>Плавный интерфейс с темами Ember, Frost, Moss и Graphite без дёрганья при переключении и работе слайдеров</li>
         </ul>
       </div>
     </div>
@@ -223,7 +236,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div>
         <ol class="steps">
           <li><b>Скачайте файл</b><span>Нажмите кнопку ниже, чтобы загрузить актуальный Kinetic.exe.</span></li>
-          <li><b>Задайте бинды</b><span>Откройте окно программы, выберите клавиши активации и комфортные задержки.</span></li>
+          <li><b>Задайте бинды</b><span>Откройте окно программы, выберите клавиши активации, тему и комфортные задержки.</span></li>
           <li><b>Запускайте в игре</b><span>Сначала откройте игру, затем активируйте нужный модуль в Kinetic.</span></li>
         </ol>
         <p style="margin-top:28px"><a class="btn" href="https://github.com/proektopit-lang/Kinetic/releases/download/beta/Kinetic.exe" download="Kinetic.exe">Скачать последнюю версию</a></p>
@@ -243,10 +256,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="ver">
         <header><b>1.0.1 beta</b><time>14.12.2026</time><span class="now">Актуальная</span></header>
         <ul>
+          <li><em>Бета</em>Добавлена функция снижения пинга и задержки отклика устройств (с применением, откатом и тестом пинга).</li>
+          <li><em>Исправлено</em>Устранены пропуски срабатываний в One-button edit (в бета-тесте).</li>
+          <li><em>Исправлено</em>Мини-фикс дёрганья интерфейса при смене тем и работе слайдеров (в бета-тесте).</li>
           <li><em>Обновлено</em>Сборка и подпись автора в подвале сайта (svMelanis).</li>
-          <li><em>Добавлено</em>One Button Edit: редактирование одной клавишей по зажатию.</li>
-          <li><em>Добавлено</em>Recoil Helper (бета): настраиваемая компенсация отдачи.</li>
-          <li><em>Добавлено</em>Удобное окно настройки биндов и таймингов.</li>
         </ul>
       </div>
     </div>
@@ -284,15 +297,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         </div></div></div>
       </div>
       <div class="acc rv" style="--i:4">
-        <button class="q" type="button" aria-expanded="false"><span>Какие задержки лучше выставить в One Button Edit?</span><i class="i" aria-hidden="true"></i></button>
+        <button class="q" type="button" aria-expanded="false"><span>Какие задержки лучше выставить в One-button edit?</span><i class="i" aria-hidden="true"></i></button>
         <div class="a"><div class="a-inner"><div class="body">
-          <p>Оптимальное значение зависит от вашего FPS и стабильности соединения. Начните со средних значений в окне программы и уменьшайте задержку шагами по 2–5 мс, пока подтверждение не станет максимально быстрым без пропусков нажатий.</p>
+          <p>Оптимальное значение зависит от вашего FPS и стабильности соединения. Начните с небольших значений в окне программы и подбирайте Selection delay так, чтобы подтверждение срабатывало стабильно без пропусков.</p>
         </div></div></div>
       </div>
       <div class="acc rv" style="--i:5">
-        <button class="q" type="button" aria-expanded="false"><span>Почему Recoil Helper отмечен как «Бета»?</span><i class="i" aria-hidden="true"></i></button>
+        <button class="q" type="button" aria-expanded="false"><span>Почему функции отмечены как «Бета»?</span><i class="i" aria-hidden="true"></i></button>
         <div class="a"><div class="a-inner"><div class="body">
-          <p>Мы продолжаем калибровать кривую сглаживания под разную чувствительность мыши и DPI. Функция полностью рабочая, но может требовать тонкой подстройки под себя. При желании её можно отключить и пользоваться только One Button Edit.</p>
+          <p>Мы продолжаем дорабатывать One-button edit, Recoil control и модуль снижения пинга и отклика устройств на разных конфигурациях ПК и настройках ввода. Любой блок можно отключить или откатить изменения одной кнопкой.</p>
         </div></div></div>
       </div>
       <div class="acc rv" style="--i:6">
