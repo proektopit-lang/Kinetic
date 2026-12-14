@@ -6,7 +6,7 @@
 <title>Kinetic — макросы для точного контроля</title>
 <meta name="description" content="Kinetic — лёгкие макросы для Windows с настройкой за минуту: One Button Edit и Recoil Helper.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://nznqncrovemiyknfxitb.supabase.co; media-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://nznqncrovemiyknfxitb.supabase.co https://github.com https://objects.githubusercontent.com; media-src 'self' data:; connect-src 'self' https://github.com https://objects.githubusercontent.com; base-uri 'none'; form-action 'self'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M9 7h4v7l6-7h5l-7 8 7 10h-5l-5-7.5V25H9z' fill='%23e10600'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,7 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <h1>Kinetic</h1>
       <p class="lead">Макросы, которые просто работают. Без сложной настройки и лишней нагрузки на ПК.</p>
       <div class="btns">
-        <a class="btn" href="https://nznqncrovemiyknfxitb.supabase.co/storage/v1/object/public/kinetic/Kinetic.exe?download=Kinetic.exe">Скачать Kinetic</a>
+        <a class="btn" href="https://github.com/proektopit-lang/Kinetic/releases/download/beta/Kinetic.exe" download="Kinetic.exe">Скачать Kinetic</a>
         <a class="btn ghost" href="#features">Что умеет</a>
       </div>
       <p class="meta">Бесплатно · Один файл .exe · Без установки</p>
@@ -175,7 +175,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="app-preview" aria-label="Превью интерфейса Kinetic">
       <div class="app-bar">
         <div class="app-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-        <span class="app-title">Kinetic.exe · v0.1</span>
+        <span class="app-title">Kinetic.exe · 1.0.0 beta</span>
       </div>
       <div class="media-stage">
         <img src="https://nznqncrovemiyknfxitb.supabase.co/storage/v1/object/public/kinetic/photo_2026-12-14_12-31-29.jpg" alt="Интерфейс программы Kinetic">
@@ -226,12 +226,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           <li><b>Задайте бинды</b><span>Откройте окно программы, выберите клавиши активации и комфортные задержки.</span></li>
           <li><b>Запускайте в игре</b><span>Сначала откройте игру, затем активируйте нужный модуль в Kinetic.</span></li>
         </ol>
-        <p style="margin-top:28px"><a class="btn" href="https://nznqncrovemiyknfxitb.supabase.co/storage/v1/object/public/kinetic/Kinetic.exe?download=Kinetic.exe">Скачать последнюю версию</a></p>
+        <p style="margin-top:28px"><a class="btn" href="https://github.com/proektopit-lang/Kinetic/releases/download/beta/Kinetic.exe" download="Kinetic.exe">Скачать последнюю версию</a></p>
         <p class="note">Если Windows покажет предупреждение SmartScreen, сверьте SHA-256 файла и отчёт VirusTotal перед запуском.</p>
       </div>
       <dl>
-        <dt>Система</dt><dd>Windows 10 / 11</dd>
-        <dt>Версия</dt><dd>0.1 (бета)</dd>
+        <dt>Система</dt><dd>Windows 10 / 11 (x64)</dd>
+        <dt>Версия</dt><dd>1.0.0 beta</dd>
         <dt>Обновлено</dt><dd>14.12.2026</dd>
         <dt>Цена</dt><dd>Бесплатно</dd>
         <dt>Формат</dt><dd>.exe, без установки</dd>
@@ -241,24 +241,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="changelog rv">
       <h3>Журнал изменений</h3>
       <div class="ver">
-        <header><b>v0.1</b><time>14.12.2026</time><span class="now">Актуальная</span></header>
+        <header><b>1.0.0 beta</b><time>14.12.2026</time><span class="now">Актуальная</span></header>
         <ul>
           <li><em>Добавлено</em>One Button Edit: редактирование одной клавишей по зажатию.</li>
           <li><em>Добавлено</em>Recoil Helper (бета): настраиваемая компенсация отдачи.</li>
           <li><em>Добавлено</em>Удобное окно настройки биндов и таймингов.</li>
+          <li><em>Изменено</em>Публикация self-contained сборки через GitHub Releases.</li>
         </ul>
       </div>
     </div>
 
     <div class="sha">
-      <b>SHA-256 файла Kinetic.exe (v0.1)</b>
-      <code>8e3dad643cb15126106c917c455b1bcda08adc7be37c84e0597e0f1e5bc93c79</code>
+      <b>SHA-256 файла Kinetic.exe (1.0.0 beta)</b>
+      <code>D1EB0F57AA412213A113EC479ABD4E0388189E27DD42FA16816BA0259FDE4753</code>
       <p>Сравните эту строку с SHA-256 скачанного файла, чтобы убедиться, что файл не был изменён при загрузке.</p>
     </div>
 
     <div class="vt">
-      <p>Отчёт проверки актуальной сборки v0.1 на VirusTotal.</p>
-      <a class="btn ghost" href="https://www.virustotal.com/gui/file/8e3dad643cb15126106c917c455b1bcda08adc7be37c84e0597e0f1e5bc93c79" target="_blank" rel="noopener noreferrer">Открыть VirusTotal</a>
+      <p>Отчёт проверки актуальной сборки 1.0.0 beta на VirusTotal.</p>
+      <a class="btn ghost" href="https://www.virustotal.com/gui/file/d1eb0f57aa412213a113ec479abd4e0388189e27dd42fa16816ba0259fde4753" target="_blank" rel="noopener noreferrer">Открыть VirusTotal</a>
     </div>
   </div>
 </section>
@@ -332,7 +333,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <div class="acc rv" style="--i:4">
         <button class="q" type="button" aria-expanded="false"><span>Политика конфиденциальности</span><i class="i" aria-hidden="true"></i></button>
         <div class="a"><div class="a-inner"><div class="body">
-          <p>Этот сайт не использует cookie и не подключает собственную аналитику. Шрифты загружаются с Google Fonts, поэтому Google может получить технические данные, включая IP-адрес. Сайт размещён на Cloudflare Workers, и провайдер может обрабатывать технические журналы согласно своей политике.</p>
+          <p>Этот сайт не использует cookie и не подключает собственную аналитику. Шрифты загружаются с Google Fonts, поэтому Google может получить технические данные, включая IP-адрес. Сайт размещён на Cloudflare, и провайдер может обрабатывать технические журналы согласно своей политике.</p>
           <p>Программа Kinetic работает локально на вашем компьютере и не отправляет пользовательские данные на внешние серверы.</p>
         </div></div></div>
       </div>
